@@ -40,6 +40,7 @@ except ImportError:
     from pypdf import PdfReader; P = [(p.extract_text() or '') for p in PdfReader(pdf).pages]
 json.dump(P, open('laudo.json', 'w'))
 print(pdf, '|', len(P), 'paginas |', sum(map(len, P)), 'caracteres')
+print('Assinaturas digitais no arquivo:', open(pdf, 'rb').read().count(b'/ByteRange'))
 print('Quase sem texto (ler como imagem):', [i+1 for i, t in enumerate(P) if len(t.strip()) < 120])
 ```
 Confira se o nome impresso é o do laudo desta revisão; com vários PDFs, troque `pdf` pelo caminho certo.
@@ -72,6 +73,23 @@ for g, q, r, f in (('III', 6, 10, 1), ('II', 4, 20, 2), ('I', 3, 30, 5)):
 print('minimo por classe:', 3 if dados <= 30 else -(-dados//10) if dados <= 100 else 10)
 ```
 k não conta a variável dependente (o valor). "Variáveis utilizadas: 4" costuma incluir a dependente: confira na equação. Use os dados efetivamente usados, não os coletados.
+
+Bloco D, códigos por endereço (preencha com TODOS os dados usados no modelo; uma vez por variável):
+```python
+import re, unicodedata
+from collections import defaultdict
+dados = [(1, 'Avenida Exemplo, 10', 1), (2, 'Av. Exemplo, 25', 0), (3, 'Rua Teste, 5', 0)]  # (nº do dado, endereço, código)
+T = {'av': 'avenida', 'r': 'rua', 'tv': 'travessa', 'trav': 'travessa', 'rod': 'rodovia', 'al': 'alameda', 'estr': 'estrada'}
+G = defaultdict(list)
+for num, end, cod in dados:
+    x = ''.join(c for c in unicodedata.normalize('NFD', end.lower()) if not unicodedata.combining(c))
+    p = re.sub(r'\s+(n[oº°.]*\s*)?\d+\w?\s*$', '', x.split(',')[0]).replace('.', ' ').split()
+    if p: G[' '.join([T.get(p[0], p[0])] + p[1:])].append((num, cod))
+for via, v in G.items():
+    if len({c for _, c in v}) > 1: print('CODIGOS DIFERENTES:', via, v)
+cods = [c for _, _, c in dados]; print('por classe:', {c: cods.count(c) for c in sorted(set(cods))})
+```
+O bloco só acha nomes de via escritos igual. Confira à mão as variações (abreviação no meio do nome, erro de digitação).
 
 ## 4. Onde procurar no laudo
 
@@ -140,11 +158,13 @@ Problema: a avaliação foi feita em situação paradigma. NÃO é problema: a e
 Parecer: Avaliação em situação paradigma, que não comprova experiência (NBR 14653-2; Anexo XI do Edital).
 
 **ADQ-12 · Objetivo diferente do valor de mercado · Impede**
-Problema: objetivo é valor venal ou patrimonial.
+Problema: o valor final do laudo é venal, patrimonial ou outro que não o de mercado.
+Ressalva: o objetivo ou a finalidade fala em "balanço patrimonial" ou parecido, mas a conclusão traz o valor de mercado. Leia a conclusão antes de apontar.
 Parecer: Objetivo do laudo diferente da determinação do valor de mercado (NBR 14653-1; Anexo XI do Edital).
 
 **APR-04 · Matrícula · Conferir**
-Problema: ausente, incompleta ou divergente do imóvel. Pode ter vindo em arquivo à parte.
+Problema: nenhum documento do imóvel no PDF, ou documento que não bate com o imóvel avaliado. A matrícula pode ter vindo em arquivo à parte.
+Ressalva: sem matrícula, mas com escritura, certidão ou título que identifica o imóvel.
 Parecer: Matrícula ausente, incompleta ou divergente do imóvel avaliado (NBR 14653-2, item 7.1).
 
 **APR-05 · Sem fotos do avaliando · Impede**
@@ -152,7 +172,7 @@ Problema: nenhuma foto da vistoria do avaliando (fotos das amostras não contam)
 Parecer: Vistoria não comprovada por registro fotográfico do avaliando (NBR 14653-1, item 6.3).
 
 **APR-12 · Sem assinatura do RT · Conferir**
-A assinatura digital pode não aparecer no texto. Nunca dê como provado.
+O bloco A conta as assinaturas digitais do arquivo, e o selo pode estar em página de imagem. Achou assinatura do RT, digital ou à mão: sem problema. Só aponte se não achar nenhuma, e nunca como provado: juntar PDFs apaga a assinatura digital.
 
 **APR-15 · Ilegível, com tarjas ou incompleto · Impede** só se a falta impedir a análise do valor; do contrário, Conferir.
 
@@ -194,6 +214,14 @@ Parecer: Micronumerosidade em [variável]: a classe [x] tem [n] dados e o mínim
 Problema: variável qualitativa, dicotômica ou com código sem a descrição de cada nível. Diga qual.
 NÃO é problema: descrição de cada código em qualquer parte do laudo, mesmo curta.
 Parecer: Variável [nome] sem critério de enquadramento dos níveis (NBR 14653-2, item 10.1 j).
+
+**COM-09, código divergente · Mesma situação com códigos diferentes · Impede ou Conferir**
+Faça sempre, para cada variável dicotômica ou com código: rode o bloco D com os dados usados e compare também com o código do avaliando.
+Impede: variável objetiva, que não admite interpretação (avenida, esquina, asfalto, elevador, suíte), com códigos diferentes para a mesma situação em dados USADOS no modelo. Ex.: dois imóveis na mesma avenida, um com 1 e outro com 0.
+Conferir: variável que admite interpretação (padrão, conservação, localização por nota) ou divergência com dado desabilitado.
+Prova: nº dos dados, a via, o código de cada um, as páginas e se estão habilitados. Volte à planilha e confira o código e o endereço de cada um antes de escrever.
+NÃO é problema: o laudo explica a diferença (ex.: frente para a rua lateral).
+Parecer: Variável [nome] com códigos diferentes para a mesma situação: dados [n] e [m], na mesma [via], com códigos [x] e [y], contrariando o critério de enquadramento do próprio laudo (NBR 14653-2, item 10.1 j).
 
 **COM-14 · Hipóteses não declaradas · Impede**
 Procure: crescente, decrescente, comportamento esperado, hipotese, diretamente/inversamente proporcional, quanto maior.
@@ -284,12 +312,12 @@ Parecer: Orçamento com valor abaixo do mínimo / de especialidade diferente da 
 
 ## 10. ART, datas e coerência
 
-**ART:** ART-01 não achada. ART-02 de outro profissional. ART-03 endereço, objeto ou contratante diferentes. ART-06 sem assinatura do contratante ou do RT. ART-07 datas incompatíveis. ART-08 só a retificadora. Nível Conferir, porque a ART pode estar em arquivo à parte. **Impede** só quando a ART está no PDF e o defeito se lê nela (ART-02, ART-03, ART-07).
+**ART:** ART-01 não achada. ART-02 de outro profissional. ART-03 endereço, objeto ou contratante diferentes; se só a atividade marcada for outra, mas as observações descreverem o laudo de avaliação, é Ressalva. ART-06 sem assinatura do contratante ou do RT. ART-07 datas incompatíveis: ART posterior à data do laudo, Conferir; vistoria poucos dias antes do registro da ART, Ressalva. ART-08 só a retificadora. Nível Conferir, porque a ART pode estar em arquivo à parte. **Impede** só quando a ART está no PDF e o defeito se lê nela (ART-02; ART-03 de endereço, objeto ou contratante).
 Parecer: ART/RRT [defeito] (Res. Confea 1.137/2023; na ART-01 e na ART-02, Anexo XI do Edital).
 
 **ERR-01 · Contas que não fecham · Ressalva.** Refaça: unitário x área; soma das partes; conclusão x cálculo (10.1 k). Se o erro muda o valor final além do arredondamento, escreva em Conferir.
 **ERR-02 · Informações divergentes · Ressalva.** Área, valor, nº de dados ou variáveis diferentes entre as partes do laudo, com as duas páginas (10.1).
-**ERR-03 · Datas incoerentes · Ressalva.** Laudo antes da vistoria, mais de 90 dias da vistoria ao laudo ou mais de 30 do laudo à assinatura (10.1 l).
+**ERR-03 · Datas incoerentes · Ressalva.** Laudo antes da vistoria, mais de 90 dias da vistoria ao laudo ou mais de 30 do laudo à assinatura (10.1 l). NÃO é problema: certidão ou anexo emitido poucos dias depois do laudo.
 
 ## 11. Conferência final
 
