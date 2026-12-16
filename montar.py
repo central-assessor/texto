@@ -1,13 +1,10 @@
 # Gera index.html a partir dos .txt: python3 montar.py
 import html, datetime, zoneinfo
 PARTES = [
-  ('1. Instruções do agente', 'Colar no campo Instruções, no lugar do texto atual.', 'texto.txt'),
+  ('1. Instruções do agente', 'Colar no campo Instruções, no lugar de todo o texto atual.', 'texto.txt'),
   ('2. Habilidade: nome', 'Em Skills, criar uma habilidade em branco.', 'habilidade_nome.txt'),
   ('3. Habilidade: descrição', '', 'habilidade_descricao.txt'),
   ('4. Habilidade: conteúdo', 'Colar nas instruções da habilidade.', 'habilidade_conteudo.txt'),
-  ('5. Descrição da fonte: edital', 'Na fonte de conhecimento, campo Descrição.', 'fonte_edital.txt'),
-  ('6. Descrição da fonte: erratas', '', 'fonte_erratas.txt'),
-  ('7. Descrição da fonte: justificativas', '', 'fonte_justificativas.txt'),
 ]
 q = datetime.datetime.now(zoneinfo.ZoneInfo('America/Sao_Paulo')).strftime('%d/%m/%Y %H:%M')
 corpo = ''
@@ -23,7 +20,7 @@ header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background
 h2{font-size:17px;margin:0}section{margin:20px 0 32px}
 button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
 small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
-<body><small>Atualizado em ''' + q + ''' · versão 2.1</small>
+<body><small>Atualizado em ''' + q + ''' · versão 2.2</small>
 ''' + corpo + '''<script>
 document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('pre');
 b.onclick=async()=>{let ok=false;
