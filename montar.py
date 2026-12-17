@@ -1,6 +1,7 @@
 # Gera index.html a partir dos .txt: python3 montar.py
 import html, datetime, zoneinfo
 PARTES = [
+  ('Coordenadas das amostras', 'Latitude, longitude (WGS 84), amostras 1 a 23.', 'coordenadas_amostras.txt'),
   ('1. Instruções do agente', 'Colar no campo Instruções, no lugar de todo o texto atual.', 'texto.txt'),
   ('2. Habilidade: nome', 'Em Skills, criar uma habilidade em branco.', 'habilidade_nome.txt'),
   ('3. Habilidade: descrição', '', 'habilidade_descricao.txt'),
