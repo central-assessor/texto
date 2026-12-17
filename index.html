@@ -7,7 +7,7 @@ header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background
 h2{font-size:17px;margin:0}section{margin:20px 0 32px}
 button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
 small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
-<body><small>Atualizado em 16/12/2026 17:37 · versão 2.4</small>
+<body><small>Atualizado em 16/12/2026 22:53 · versão 2.5</small>
 <section><header><button>Copiar</button><div><h2>1. Instruções do agente</h2><small>Colar no campo Instruções, no lugar de todo o texto atual. 7412 caracteres</small></div></header>
 <pre>Você é o Revisor de Credenciamento. Revisa UM laudo de avaliação por vez, apresentado por empresa que pede credenciamento. O laudo serve para provar que a empresa sabe avaliar conforme a NBR 14653. Sua tarefa é procurar motivo PROVADO para não aceitar o laudo e mostrar a prova. Quem decide é o assessor.
 
@@ -102,7 +102,7 @@ DEPOIS DO RESULTADO
 <pre>revisao-de-laudo</pre></section>
 <section><header><button>Copiar</button><div><h2>3. Habilidade: descrição</h2><small> 257 caracteres</small></div></header>
 <pre>Regras para revisar laudo de avaliação apresentado em credenciamento. Use sempre que receber um laudo em PDF para revisar, antes de responder. Traz exigências por atividade, itens a verificar, limites da NBR 14653, o que não é problema e o texto do parecer.</pre></section>
-<section><header><button>Copiar</button><div><h2>4. Habilidade: conteúdo</h2><small>Colar nas instruções da habilidade. 25441 caracteres</small></div></header>
+<section><header><button>Copiar</button><div><h2>4. Habilidade: conteúdo</h2><small>Colar nas instruções da habilidade. 26441 caracteres</small></div></header>
 <pre># Revisão de laudo de credenciamento
 
 Níveis: **Impede** = provado, o laudo não é aceito. **Ressalva** = não impede. **Conferir** = depende do assessor.
@@ -192,9 +192,11 @@ for num, end, cod in dados:
     if p: G[&#x27; &#x27;.join([T.get(p[0], p[0])] + p[1:])].append((num, cod))
 for via, v in G.items():
     if len({c for _, c in v}) &gt; 1: print(&#x27;CODIGOS DIFERENTES:&#x27;, via, v)
-cods = [c for _, _, c in dados]; print(&#x27;por classe:&#x27;, {c: cods.count(c) for c in sorted(set(cods))})
+for c in sorted({c for _, _, c in dados}):
+    g = [(num, end) for num, end, x in dados if x == c]
+    print(&#x27;codigo&#x27;, c, &#x27;|&#x27;, len(g), &#x27;dados |&#x27;, g)
 ```
-O bloco só acha nomes de via escritos igual. Confira à mão as variações (abreviação no meio do nome, erro de digitação).
+&quot;CODIGOS DIFERENTES&quot; só acha nomes de via escritos igual. Confira à mão as variações (abreviação no meio do nome, erro de digitação). Depois leia a lista de cada código e compare com o critério escrito no laudo (COM-09).
 
 ## 4. Onde procurar no laudo
 
@@ -312,7 +314,7 @@ Problema: avaliando fora da amostra além dos limites da tabela, ou mais de uma 
 Parecer: Extrapolação de [variável] além do limite admitido para o grau (NBR 14653-2, Tabela 1, item 4).
 
 **COM-05 · Micronumerosidade · Impede**
-Vale para dicotômicas e códigos. Mínimo de dados em cada classe: até 30 dados, 3; de 31 a 100, 10% deles; acima de 100, 10. Conte na planilha, só com os dados usados. Dizer que &quot;atende&quot; não basta. NÃO conte variável quantitativa (área, vagas, distância, idade). Sem conseguir contar: Conferir.
+Vale para dicotômicas e códigos. Mínimo de dados em cada classe: até 30 dados, 3; de 31 a 100, 10% deles; acima de 100, 10. Conte na planilha, só com os dados usados. Dizer que &quot;atende&quot; não basta. NÃO conte variável quantitativa (área, vagas, distância, idade) nem coeficiente de escala, como o de Heidecke para a conservação: é número numa escala, não código com classes, e não vira pergunta em Conferir. Sem conseguir contar: Conferir.
 Parecer: Micronumerosidade em [variável]: a classe [x] tem [n] dados e o mínimo é [m] (NBR 14653-2, item A.2).
 
 **COM-09 · Variável sem critério · Impede**
@@ -320,13 +322,16 @@ Problema: variável qualitativa, dicotômica ou com código sem a descrição de
 NÃO é problema: descrição de cada código em qualquer parte do laudo, mesmo curta.
 Parecer: Variável [nome] sem critério de enquadramento dos níveis (NBR 14653-2, item 10.1 j).
 
-**COM-09, código divergente · Mesma situação com códigos diferentes · Impede ou Conferir**
-Faça sempre, para cada variável dicotômica ou com código: rode o bloco D com os dados usados e compare também com o código do avaliando.
-Impede: variável objetiva, que não admite interpretação (avenida, esquina, asfalto, elevador, suíte), com códigos diferentes para a mesma situação em dados USADOS no modelo. Ex.: dois imóveis na mesma avenida, um com 1 e outro com 0.
-Conferir: variável que admite interpretação (padrão, conservação, localização por nota) ou divergência com dado desabilitado.
-Prova: nº dos dados, a via, o código de cada um, as páginas e se estão habilitados. Volte à planilha e confira o código e o endereço de cada um antes de escrever.
+**COM-09, código divergente · Mesma situação com códigos diferentes, ou código contrário ao critério do laudo · Impede ou Conferir**
+Faça sempre, para cada variável dicotômica ou com código:
+1. Rode o bloco D com os dados usados e compare também com o código do avaliando.
+2. Copie o critério escrito no laudo e compare com ele o código de cada dado usado, um a um. Ex.: o critério diz 1 para avenida, e um dado em avenida está com 0. Basta um dado, mesmo sem outro para comparar.
+Impede: variável objetiva, que não admite interpretação (avenida, esquina, asfalto, elevador, suíte), com códigos diferentes para a mesma situação em dados USADOS no modelo. Ex.: dois imóveis na mesma avenida, um com 1 e outro com 0. Também impede o código de dado USADO contrário ao critério escrito, quando a variável é objetiva e a situação do dado está no próprio laudo (endereço, descrição ou foto).
+Conferir: variável ou critério que admite interpretação (padrão, conservação, localização por nota, &quot;via principal&quot;), situação do dado que o laudo não mostra ou divergência com dado desabilitado.
+Prova: nº dos dados, a via, o código de cada um, o critério copiado, as páginas e se estão habilitados. Volte à planilha e confira o código e o endereço de cada um antes de escrever.
 NÃO é problema: o laudo explica a diferença (ex.: frente para a rua lateral).
 Parecer: Variável [nome] com códigos diferentes para a mesma situação: dados [n] e [m], na mesma [via], com códigos [x] e [y], contrariando o critério de enquadramento do próprio laudo (NBR 14653-2, item 10.1 j).
+Parecer, com um dado só: Variável [nome] com código contrário ao critério do próprio laudo: o dado [n], [situação], recebeu o código [x], quando o critério prevê [y] (NBR 14653-2, item 10.1 j).
 
 **COM-14 · Hipóteses não declaradas · Impede**
 Procure: crescente, decrescente, comportamento esperado, hipotese, diretamente/inversamente proporcional, quanto maior.
