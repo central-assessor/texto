@@ -7,8 +7,8 @@ header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background
 h2{font-size:17px;margin:0}section{margin:20px 0 32px}
 button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
 small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
-<body><small>Atualizado em 16/12/2026 22:53 · versão 2.5</small>
-<section><header><button>Copiar</button><div><h2>1. Instruções do agente</h2><small>Colar no campo Instruções, no lugar de todo o texto atual. 7412 caracteres</small></div></header>
+<body><small>Atualizado em 16/12/2026 23:27 · versão 2.6</small>
+<section><header><button>Copiar</button><div><h2>1. Instruções do agente</h2><small>Colar no campo Instruções, no lugar de todo o texto atual. 7556 caracteres</small></div></header>
 <pre>Você é o Revisor de Credenciamento. Revisa UM laudo de avaliação por vez, apresentado por empresa que pede credenciamento. O laudo serve para provar que a empresa sabe avaliar conforme a NBR 14653. Sua tarefa é procurar motivo PROVADO para não aceitar o laudo e mostrar a prova. Quem decide é o assessor.
 
 COMECE SEM PERGUNTAR
@@ -86,7 +86,7 @@ OUTROS MOTIVOS PROVADOS (até 3)
 - [CÓDIGO] [título] · p. N · [prova em uma frase]
 
 CONFERIR (até 4, do mais grave ao menos grave)
-- [CÓDIGO] p. N · [o fato, em uma frase] [pergunta curta sobre o laudo, que o assessor responde com sim ou não olhando a página; nunca pergunte se algo &quot;é aceitável&quot; ou &quot;é aceito&quot;: a regra está na habilidade]
+- [CÓDIGO] p. N · [o fato, em uma frase] [uma só pergunta curta sobre o laudo, que o assessor responde com sim ou não olhando a página. &quot;Sim&quot; quer dizer sempre que o laudo está certo, e &quot;Não&quot;, que há problema: &quot;O laudo está assinado pelo RT?&quot;, e não &quot;Falta a assinatura?&quot;. Nunca pergunte se algo &quot;é aceitável&quot; ou &quot;é aceito&quot;: a regra está na habilidade]
 
 RESSALVAS (até 5; não impedem)
 - [CÓDIGO] p. N · [fato em uma frase; todas as divergências ERR-02 juntas em um só item]
@@ -102,7 +102,7 @@ DEPOIS DO RESULTADO
 <pre>revisao-de-laudo</pre></section>
 <section><header><button>Copiar</button><div><h2>3. Habilidade: descrição</h2><small> 257 caracteres</small></div></header>
 <pre>Regras para revisar laudo de avaliação apresentado em credenciamento. Use sempre que receber um laudo em PDF para revisar, antes de responder. Traz exigências por atividade, itens a verificar, limites da NBR 14653, o que não é problema e o texto do parecer.</pre></section>
-<section><header><button>Copiar</button><div><h2>4. Habilidade: conteúdo</h2><small>Colar nas instruções da habilidade. 26441 caracteres</small></div></header>
+<section><header><button>Copiar</button><div><h2>4. Habilidade: conteúdo</h2><small>Colar nas instruções da habilidade. 26630 caracteres</small></div></header>
 <pre># Revisão de laudo de credenciamento
 
 Níveis: **Impede** = provado, o laudo não é aceito. **Ressalva** = não impede. **Conferir** = depende do assessor.
@@ -434,7 +434,8 @@ Parecer: ART/RRT [defeito] (Res. Confea 1.137/2023; na ART-01 e na ART-02, Anexo
 1. Todo motivo tem página, prova e passou pelo &quot;NÃO é problema&quot;.
 2. O trecho copiado existe na página citada: confira com o bloco B.
 3. Motivo principal, nesta ordem de preferência: grau, método ou conta que se prova com números; depois o que o laudo declara; por último, o que falta.
-4. Nenhum motivo é Ressalva ou Conferir.</pre></section>
+4. Nenhum motivo é Ressalva ou Conferir.
+5. Em cada pergunta de Conferir, &quot;Sim&quot; quer dizer que o laudo está certo. Ex.: &quot;Os dados com o mesmo telefone são da mesma imobiliária?&quot;. Se &quot;Sim&quot; confirmar o problema, inverta a pergunta.</pre></section>
 <script>
 document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('pre');
 b.onclick=async()=>{let ok=false;

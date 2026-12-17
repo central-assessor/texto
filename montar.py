@@ -20,7 +20,7 @@ header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background
 h2{font-size:17px;margin:0}section{margin:20px 0 32px}
 button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
 small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
-<body><small>Atualizado em ''' + q + ''' · versão 2.5</small>
+<body><small>Atualizado em ''' + q + ''' · versão 2.6</small>
 ''' + corpo + '''<script>
 document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('pre');
 b.onclick=async()=>{let ok=false;

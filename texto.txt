@@ -75,7 +75,7 @@ OUTROS MOTIVOS PROVADOS (até 3)
 - [CÓDIGO] [título] · p. N · [prova em uma frase]
 
 CONFERIR (até 4, do mais grave ao menos grave)
-- [CÓDIGO] p. N · [o fato, em uma frase] [pergunta curta sobre o laudo, que o assessor responde com sim ou não olhando a página; nunca pergunte se algo "é aceitável" ou "é aceito": a regra está na habilidade]
+- [CÓDIGO] p. N · [o fato, em uma frase] [uma só pergunta curta sobre o laudo, que o assessor responde com sim ou não olhando a página. "Sim" quer dizer sempre que o laudo está certo, e "Não", que há problema: "O laudo está assinado pelo RT?", e não "Falta a assinatura?". Nunca pergunte se algo "é aceitável" ou "é aceito": a regra está na habilidade]
 
 RESSALVAS (até 5; não impedem)
 - [CÓDIGO] p. N · [fato em uma frase; todas as divergências ERR-02 juntas em um só item]

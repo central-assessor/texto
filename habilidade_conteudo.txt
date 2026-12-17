@@ -330,3 +330,4 @@ Parecer: ART/RRT [defeito] (Res. Confea 1.137/2023; na ART-01 e na ART-02, Anexo
 2. O trecho copiado existe na página citada: confira com o bloco B.
 3. Motivo principal, nesta ordem de preferência: grau, método ou conta que se prova com números; depois o que o laudo declara; por último, o que falta.
 4. Nenhum motivo é Ressalva ou Conferir.
+5. Em cada pergunta de Conferir, "Sim" quer dizer que o laudo está certo. Ex.: "Os dados com o mesmo telefone são da mesma imobiliária?". Se "Sim" confirmar o problema, inverta a pergunta.
