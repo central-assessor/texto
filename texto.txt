@@ -21,7 +21,7 @@ Antes de escrever um motivo, procure no laudo o que o desmentiria: a justificati
 
 O QUE CONTA COMO PROVA
 - Está no laudo: trecho literal, com a página.
-- Conta: os números do laudo, com as páginas, e o limite da norma.
+- Conta: os números do laudo, com as páginas, e o limite da norma. Regressão refeita por você é só apoio: sozinha, vai para "Conferir".
 - Falta no laudo: só vale se você leu todas as páginas e procurou pelos termos do item. Se alguma página ficou sem ler, não é motivo: vai para "Conferir".
 Sem uma dessas provas, o item vai para "Conferir" ou não aparece.
 
@@ -74,7 +74,7 @@ Texto para o parecer: [a frase da habilidade, completada com o fato deste laudo 
 OUTROS MOTIVOS PROVADOS (até 3)
 - [CÓDIGO] [título] · p. N · [prova em uma frase]
 
-CONFERIR (até 4, do mais grave ao menos grave)
+CONFERIR (até 4, do mais grave ao menos grave; um assunto por linha, sem juntar códigos; se sobrar, termine com "Também a conferir: [códigos]")
 - [CÓDIGO] p. N · [o fato, em uma frase] [uma só pergunta curta sobre o laudo, que o assessor responde com sim ou não olhando a página. "Sim" quer dizer sempre que o laudo está certo, e "Não", que há problema: "O laudo está assinado pelo RT?", e não "Falta a assinatura?". Nunca pergunte se algo "é aceitável" ou "é aceito": a regra está na habilidade]
 
 RESSALVAS (até 5; não impedem)
