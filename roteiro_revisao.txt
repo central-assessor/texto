@@ -1,0 +1,297 @@
+# Revisão de laudo de credenciamento
+
+Níveis: **Impede** = provado, o laudo não é aceito. **Ressalva** = não impede. **Conferir** = depende do assessor.
+Cada item traz: Procure (termos), Problema, NÃO é problema e Parecer (frase a completar com o fato do laudo e a página).
+
+## 1. Exigência por atividade
+
+| Atividade | Código | Laudo exigido | Grau mínimo |
+|---|---|---|---|
+| AVA-01 | COMP | comparativo de imóvel urbano edificado, com inferência | II |
+| AVA-02 e 03 | EVO | evolutivo, com inferência no terreno | II |
+| AVA-04, 05 e 06 | INV | involutivo, com inferência no preço de venda | I |
+| AVA-07 a 09 | MAQ | máquinas e equipamentos, NBR 14653-5 | I (um dos dois laudos no II: Conferir) |
+| AVA-09 e 10 | CI | máquinas em complexo industrial, NBR 14653-5 | II |
+| VOR/VST-01 a 15 | VOR | orçamento com ART | - |
+
+Laudo de aluguel vale como valor de mercado.
+
+## 2. Itens de cada método, na ordem
+
+- **Todos:** ADQ-05, ADQ-10, ART, APR-12, APR-15, ERR-01, ERR-02, ERR-03.
+- **COMP, EVO e INV, também:** ADQ-08, ADQ-11, ADQ-12, APR-04, APR-05, APR-06, APR-13, APR-14 e os itens do modelo (seção 6). No EVO, o modelo é o do terreno. No INV, o do preço de venda.
+- **COMP, também:** ADQ-06, ADQ-07, COM-19.
+- **EVO, também:** ADQ-01, EVO-01, EVO-03, EVO-04, EVO-05, EVO-06, EVO-08, EVO-09.
+- **INV, também:** ADQ-04, ADQ-09, INV-01, INV-02, INV-03, EVO-08 (custos fora do CUB).
+- **MAQ e CI:** MAQ-01. **CI, também:** MAQ-02. **VOR:** Motivo VOR-01, Motivo VOR-02 (são códigos de motivo, não as atividades VOR-01 e VOR-02 do edital).
+
+## 3. Contas e listas
+
+O PDF é lido diretamente, sem código. As contas são feitas com os números lidos no laudo. Se o interpretador rodar contas com números digitados, use-o; se não, faça à mão e mostre a conta.
+
+**Contas do modelo.** n = dados USADOS no modelo, não os coletados. k = variáveis INDEPENDENTES. k não conta a variável dependente (o valor): "Variáveis utilizadas: 4" costuma incluir a dependente; confira na equação.
+- Mínimo de dados: grau III, 6(k+1); II, 4(k+1); I, 3(k+1). Ex.: k = 3 pede 24, 16 e 12.
+- Maior significância dos regressores: III até 10%; II até 20%; I até 30%.
+- Significância do modelo: III até 1%; II até 2%; I até 5%.
+- Mínimo por classe (micronumerosidade): até 30 dados, 3; de 31 a 100, 10% de n, arredondado para cima; acima de 100, 10.
+
+**Lista de códigos por endereço.** Para cada variável dicotômica ou com código, liste TODOS os dados usados no modelo: nº do dado, via e código. Depois:
+1. Junte os dados da mesma via, mesmo com o nome escrito de outra forma ("Av." e "Avenida", abreviação, erro de digitação). Códigos diferentes na mesma via: ver COM-09.
+2. Conte os dados de cada código, para a micronumerosidade (COM-05).
+3. Compare a lista de cada código com o critério escrito no laudo (COM-09).
+Volte à planilha e confira de novo cada dado que for citar. Se a tabela estiver ilegível ou a lista ficar incompleta: Conferir.
+
+## 4. Onde procurar no laudo
+
+Comece pelo sumário. Depois procure os termos (escritos aqui sem acento) e leia a página inteira, não só o trecho. Se o termo não aparecer, veja as páginas de imagem e os anexos.
+
+| Para | Parte do laudo | Termos |
+|---|---|---|
+| Método, grau, objetivo, ADQ-12 | capa, resumo, metodologia, conclusão | metodologia, grau de fundamentacao, objetivo, finalidade, valor de mercado |
+| ADQ-05, 06, 08, 10, 11 | capa, primeiras páginas, pressupostos | simplificado, ptam, parecer tecnico, rural, incra, ccir, didatic, paradigma |
+| ADQ-07, EVO-01, INV-01 | metodologia, tratamento dos dados | inferencia, regressao, homogeneizacao, tratamento por fatores |
+| ADQ-01, 02, 04, 09 | metodologia, diagnóstico de mercado | evolutivo, involutivo, ausencia de dados, escassez, sui generis, fluxo de caixa |
+| APR-04, 05 | documentação, vistoria, anexos | matricula, registro de imoveis, vistoria, relatorio fotografico |
+| APR-06, 13, 14 | diagnóstico, região, terreno, benfeitorias | liquidez, zoneamento, plano diretor, infraestrutura, conservacao |
+| COM-01, 03, 07, 17, 21 | relatório estatístico (SisDEA, Infer, TS-Sisreg), anexos | dados utilizados, variaveis, regressao, snedecor, signific, equacao |
+| COM-02, 05, 10, 15, 18, 20, 23 | planilha de dados da amostra, anexos | desabilitado, amostra, dados de mercado, bairro, micronumerosidade, extrapola |
+| COM-06, 09, 14 | descrição das variáveis, antes do modelo | variavel, dicotomica, codigo, criterio, crescente, hipotese |
+| COM-04, APR-10 | tabelas de fundamentação, perto da conclusão | quantidade minima, pontos, somatorio, enquadramento |
+| COM-19 | conclusão, projeção de valores | campo de arbitrio, tendencia central, valor adotado, intervalo |
+| EVO-04, 05, 08 | custo da benfeitoria, orçamento | cub, sinduscon, sinapi, bdi, depreciac, heidecke, vida util |
+| EVO-03, 06, 09 | cálculo do valor final | fator de comercializacao, terreno, benfeitoria |
+| INV-02, 03 | projeto hipotético, fluxo, cenários | quadro de areas, lote minimo, prazo, taxa, cenario, sensibilidade |
+| MAQ, VOR | capa, metodologia, orçamento | 14653-5, complexo industrial, orcamento, valor total |
+| ART, APR-12 | conclusão, anexos, últimas páginas | anotacao de responsabilidade, rrt, contratante, assinado digitalmente |
+| ERR-01, 02, 03 | resumo × cálculo × conclusão | area, valor unitario, data da vistoria, data-base |
+
+## 5. Adequação e apresentação
+
+**ADQ-01 · Evolutivo em imóvel avaliável pelo comparativo · Impede**
+Procure: metodo evolutivo, inexistencia/ausencia/escassez/insuficiencia de dados, sui generis, justificativa da metodologia.
+Problema: imóvel comum (casa, apartamento, sala, loja, terreno, galpão comum) avaliado pelo evolutivo sem demonstrar que faltavam dados para o comparativo. Afirmar que faltam dados, sem mostrar a pesquisa, não demonstra.
+NÃO é problema: pesquisa apresentada que mostra a falta de dados. Imóvel singular com justificativa: Conferir, como ADQ-02.
+Parecer: Método evolutivo adotado sem demonstrar a falta de dados para o comparativo, que é o preferencial (NBR 14653-2, itens 8.2.4.2 e 8.1.1).
+
+**ADQ-04 · Avaliação econômica no lugar do involutivo · Impede**
+Problema: fluxo de caixa de operação existente (hotel, diária, taxa de ocupação do negócio, receita operacional). "Taxa de ocupação" do lote é urbanística e não conta.
+Parecer: Avaliação econômica de empreendimento apresentada no lugar do método involutivo (Anexo XI do Edital).
+
+**ADQ-05 · Não é laudo completo · Impede**
+Problema: o próprio trabalho se diz laudo simplificado, PTAM, parecer ou relatório de vistoria.
+NÃO é problema: laudo completo com capítulo curto.
+Parecer: Trabalho não é laudo de avaliação completo (Anexo XI do Edital).
+
+**ADQ-06 · Imóvel não edificado no AVA-01 · Impede**
+Problema: o assessor informou AVA-01 e o laudo avalia terreno. Sem a atividade informada: Conferir.
+Parecer: Laudo de imóvel não edificado, quando o AVA-01 exige imóvel urbano edificado (Anexo XI do Edital).
+
+**ADQ-07, EVO-01, INV-01 · Sem inferência estatística · Impede**
+Procure: regressao, coeficiente de determinacao, snedecor, inferencia, homogeneizacao, tratamento por fatores.
+Problema: valor (COMP), terreno (EVO) ou preço de venda (INV) obtido por homogeneização, média, planta de valores ou arbitramento.
+Parecer: Valor obtido sem inferência estatística, exigida para a atividade (Anexo XI do Edital).
+
+**ADQ-08 · Imóvel rural · Impede**
+Problema: o imóvel avaliado é rural (NBR 14653-3, CCIR, INCRA, CAR do avaliando). Citação solta: Conferir.
+Parecer: Imóvel rural, quando a atividade exige imóvel urbano (NBR 14653-3; Anexo XI do Edital).
+
+**ADQ-09 · Involutivo onde cabia o comparativo · Conferir**
+Problema: gleba ou terreno com ofertas semelhantes no próprio laudo.
+Parecer: Método involutivo adotado com dados suficientes para o comparativo, que é o preferencial (NBR 14653-2, item 8.1.1).
+
+**ADQ-10 · Não comprova experiência · Impede**
+Problema: o laudo se declara didático, acadêmico ou de treinamento. Imóvel do próprio RT, de sócio ou de parente: Conferir.
+Parecer: Trabalho que não comprova experiência profissional (NBR 14653-1; Anexo XI do Edital).
+
+**ADQ-11 · Situação paradigma · Impede**
+Problema: a avaliação foi feita em situação paradigma. NÃO é problema: a expressão só na tabela da norma.
+Parecer: Avaliação em situação paradigma, que não comprova experiência (NBR 14653-2; Anexo XI do Edital).
+
+**ADQ-12 · Objetivo diferente do valor de mercado · Impede**
+Problema: o valor final do laudo é venal, patrimonial ou outro que não o de mercado.
+Ressalva: o objetivo ou a finalidade fala em "balanço patrimonial" ou parecido, mas a conclusão traz o valor de mercado. Leia a conclusão antes de apontar.
+Parecer: Objetivo do laudo diferente da determinação do valor de mercado (NBR 14653-1; Anexo XI do Edital).
+
+**APR-04 · Matrícula · Conferir**
+Problema: nenhum documento do imóvel no PDF, ou documento que não bate com o imóvel avaliado. A matrícula pode ter vindo em arquivo à parte.
+Ressalva: sem matrícula, mas com escritura, certidão ou título que identifica o imóvel.
+Parecer: Matrícula ausente, incompleta ou divergente do imóvel avaliado (NBR 14653-2, item 7.1).
+
+**APR-05 · Sem fotos do avaliando · Impede**
+Problema: nenhuma foto da vistoria do avaliando (fotos das amostras não contam). Abra as páginas de imagem antes de apontar.
+Parecer: Vistoria não comprovada por registro fotográfico do avaliando (NBR 14653-1, item 6.3).
+
+**APR-12 · Sem assinatura do RT · Conferir**
+Procure o selo da assinatura digital e a assinatura à mão, inclusive nas páginas de imagem e nas últimas páginas. Achou assinatura do RT, digital ou à mão: sem problema. Só aponte se não achar nenhuma, e nunca como provado: juntar PDFs apaga a assinatura digital.
+
+**APR-15 · Ilegível, com tarjas ou incompleto · Impede** só se a falta impedir a análise do valor; do contrário, Conferir.
+
+**Ressalvas:** APR-06 diagnóstico sem a liquidez do imóvel (10.1 f). APR-13 região e terreno sem zoneamento, parâmetros urbanísticos ou infraestrutura (7.3.1 e 7.3.2). APR-14 avaliando sem áreas, padrão ou conservação (7.3.2 e 7.3.3).
+
+## 6. Modelo de regressão (COMP, terreno do EVO, preço de venda do INV)
+
+Tabela 1 da NBR 14653-2 (grau III = 3 pontos, II = 2, I = 1):
+
+| Item | III | II | I |
+|---|---|---|---|
+| 1 Caracterização do avaliando | todas as variáveis analisadas | variáveis do modelo | situação paradigma |
+| 2 Dados usados | 6(k+1) | 4(k+1) | 3(k+1) |
+| 3 Identificação dos dados | todos os dados, com foto e características vistas pelo autor | todos os dados e variáveis analisados | só os usados no modelo |
+| 4 Extrapolação | não admitida | 1 variável; valor até 15% além do limite da amostra | até 20%, cada uma e todas juntas |
+| 5 Significância dos regressores | até 10% | até 20% | até 30% |
+| 6 Significância do modelo (F) | até 1% | até 2% | até 5% |
+
+Extrapolação, graus II e I: a medida do avaliando não passa do dobro do maior valor da amostra nem fica abaixo da metade do menor.
+Grau III: 16 pontos, itens 2, 4, 5 e 6 no III e os demais ao menos no II. Grau II: 10 pontos, itens 2, 4, 5 e 6 ao menos no II. Grau I: 6 pontos.
+
+**COM-01 · Modelo abaixo do grau exigido · Impede**
+Problema: grau declarado menor que o exigido na seção 1, ou dados usados abaixo de 4(k+1) no COMP e EVO e de 3(k+1) no INV.
+Parecer: O modelo tem [n] dados para [k] variáveis independentes; o grau [X] exige no mínimo [m] (NBR 14653-2, item 9.2.1).
+
+**COM-21 · Significância fora do exigido · Impede**
+Problema: maior regressor acima de 20% ou modelo acima de 2% (COMP e EVO); acima de 30% ou de 5% (INV). Confira se o número é a significância, não o t nem o coeficiente.
+A prova é a significância impressa no laudo. Regressão refeita por você é só apoio, nunca motivo. Se só ela mostra o problema: Conferir, com a pergunta "As estatísticas impressas são as deste modelo?".
+Parecer: Significância de [variável] de [x]%, acima dos [y]% admitidos no grau [X] (NBR 14653-2, Tabela 1, itens 5 e 6).
+
+**COM-20 · Extrapolação · Impede**
+Problema: avaliando fora da amostra além dos limites da tabela, ou mais de uma variável extrapolada no grau II. Compare cada característica do avaliando com o mínimo e o máximo dos dados USADOS.
+Parecer: Extrapolação de [variável] além do limite admitido para o grau (NBR 14653-2, Tabela 1, item 4).
+
+**COM-05 · Micronumerosidade · Impede**
+Vale para dicotômicas e códigos. Mínimo de dados em cada classe: até 30 dados, 3; de 31 a 100, 10% deles; acima de 100, 10. Conte na planilha, só com os dados usados. Dizer que "atende" não basta. NÃO conte variável quantitativa (área, vagas, distância, idade) nem coeficiente de escala, como o de Heidecke para a conservação: é número numa escala, não código com classes, e não vira pergunta em Conferir. Sem conseguir contar: Conferir.
+Parecer: Micronumerosidade em [variável]: a classe [x] tem [n] dados e o mínimo é [m] (NBR 14653-2, item A.2).
+
+**COM-09 · Variável sem critério · Impede**
+Problema: variável qualitativa, dicotômica ou com código sem a descrição de cada nível. Diga qual.
+NÃO é problema: descrição de cada código em qualquer parte do laudo, mesmo curta.
+Parecer: Variável [nome] sem critério de enquadramento dos níveis (NBR 14653-2, item 10.1 j).
+
+**COM-09, código divergente · Mesma situação com códigos diferentes, ou código contrário ao critério do laudo · Impede ou Conferir**
+Faça sempre, para cada variável dicotômica ou com código:
+1. Faça a lista de códigos por endereço (seção 3) com os dados usados e compare também com o código do avaliando.
+2. Copie o critério escrito no laudo e compare com ele o código de cada dado usado, um a um. Ex.: o critério diz 1 para avenida, e um dado em avenida está com 0. Basta um dado, mesmo sem outro para comparar.
+Impede: variável objetiva, que não admite interpretação (avenida, esquina, asfalto, elevador, suíte), com códigos diferentes para a mesma situação em dados USADOS no modelo. Ex.: dois imóveis na mesma avenida, um com 1 e outro com 0. Também impede o código de dado USADO contrário ao critério escrito, quando a variável é objetiva e a situação do dado está no próprio laudo (endereço, descrição ou foto).
+Impede também, em qualquer variável: o laudo descreve o avaliando com um nível do critério e o modelo usa o código de outro. Ex.: a vistoria diz padrão "Normal", o critério é 1 = baixo e 2 = normal, e o avaliando entrou com 1. O nível tem de estar escrito no laudo; se for você quem o deduz pela descrição ou pela foto, vale a regra dos dados. Diga o valor com o código certo, se a equação permitir.
+Conferir: variável ou critério que admite interpretação (padrão, conservação, localização por nota, "via principal"), situação do dado que o laudo não mostra ou divergência com dado desabilitado.
+Prova: nº dos dados, a via, o código de cada um, o critério copiado, as páginas e se estão habilitados. Volte à planilha e confira o código e o endereço de cada um antes de escrever.
+NÃO é problema: o laudo explica a diferença (ex.: frente para a rua lateral; padrão mais baixo adotado por falta de vistoria interna, dito no laudo).
+Parecer: Variável [nome] com códigos diferentes para a mesma situação: dados [n] e [m], na mesma [via], com códigos [x] e [y], contrariando o critério de enquadramento do próprio laudo (NBR 14653-2, item 10.1 j).
+Parecer, com um dado só: Variável [nome] com código contrário ao critério do próprio laudo: o dado [n], [situação], recebeu o código [x], quando o critério prevê [y] (NBR 14653-2, item 10.1 j).
+Parecer, do avaliando: Variável [nome]: o laudo descreve o avaliando como [nível], mas o modelo usa o código [x], de [outro nível] (NBR 14653-2, item 10.1 j).
+
+**Imóvel repetido na amostra · Ressalva (COM-18) ou Impede (COM-09 ou COM-01)**
+Compare os dados usados entre si: mesmo endereço, mesma área e mesmo preço, ou mesmas coordenadas e mesma área. Veja as fotos, se houver.
+Ressalva, COM-18: imóvel repetido com os mesmos códigos.
+Impede, COM-09: o mesmo imóvel com códigos diferentes, em qualquer variável.
+Impede, COM-01: sem as repetições, os dados ficam abaixo do mínimo do grau exigido. Refaça a conta da seção 3.
+NÃO é problema: unidades ou lotes diferentes no mesmo endereço. Em dúvida se é o mesmo imóvel: Conferir.
+Prova: nº dos dados, área, preço, códigos e páginas.
+Parecer: Dados [n] e [m] são o mesmo imóvel, [com códigos diferentes em [variável] / e sem a repetição restam [n] dados, quando o grau [X] exige [m]] (NBR 14653-2, item [10.1 j / 9.2.1]).
+
+**COM-14 · Hipóteses não declaradas · Impede**
+Procure: crescente, decrescente, comportamento esperado, hipotese, diretamente/inversamente proporcional, quanto maior.
+Problema: o laudo não diz se cada variável independente do modelo faz o valor crescer ou decrescer. Conte uma a uma: falta em mais da metade, Impede; falta em metade ou menos, Conferir. Escreva quais faltam e quantas são (ex.: 3 de 4).
+NÃO é problema: a hipótese dita em outra parte do laudo, como na descrição das variáveis ou no relatório do modelo. O sinal do coeficiente ou o gráfico, sozinhos, são resultado, não hipótese.
+Parecer: Hipóteses não declaradas (crescente ou decrescente) para [quais variáveis], [n] das [k] variáveis do modelo (NBR 14653-2, item A.1.4).
+
+**COM-15 · Localização não tratada · Impede**
+Problema: dados de bairros ou zonas diferentes, sem variável de localização no modelo e sem justificativa de região homogênea.
+NÃO é problema: bairro, zona, renda, distância, planta genérica ou coordenada no modelo; variável de localização testada e retirada com explicação.
+Parecer: Dados de locais diferentes tratados sem variável de localização (NBR 14653-2, item 8.2.1.2.2).
+
+**COM-04, APR-10 · Tabela de fundamentação · Impede**
+Problema: item pontuado ACIMA do que o laudo comprova (COM-04) ou laudo sem a tabela preenchida (APR-10; tabela como imagem conta).
+Ressalva: item pontuado ABAIXO do que o laudo comprova. Escreva "COM-04, pontuado abaixo", o item, os pontos dados e os que caberiam.
+NÃO é problema: item 1 no grau III com as variáveis do modelo; item 3 no grau II sem fotos; grau III com os itens 1 ou 3 no II.
+Parecer: Item [n] da tabela de fundamentação pontuado no grau [X]; o modelo comprova o grau [Y] (NBR 14653-2, item 9.2.1, Tabelas 1 e 2).
+
+**COM-19 · Valor adotado sem justificativa · Impede**
+Problema: valor adotado a mais de 15% da estimativa central, ou diferente dela sem justificativa. Compare o total com o total, ou o unitário com o unitário. Arredondamento de até 1% não conta.
+Parecer: Valor adotado [x]% [acima/abaixo] da estimativa central, sem justificativa (NBR 14653-2, itens 8.2.1.5 e 9.2.1.1 d).
+
+**COM-02, COM-03 · Dados ou modelo não apresentados · Impede**
+Problema: sem a planilha dos dados (10.1 i) ou sem equação, variáveis e estatísticas (A.9). Veja anexos e imagens antes.
+Parecer: [Dados de mercado / Equação e estatísticas do modelo] não apresentados (NBR 14653-2, item [10.1 i / A.9]).
+
+**COM-10 · Mesmo contato para informantes diferentes · Conferir.** Compare os contatos dos dados usados: o mesmo telefone com nomes de informantes diferentes põe em dúvida a origem dos dados. Diga quantos dados repetem o contato e a página, sem copiar nome nem telefone. NÃO é problema: mesma imobiliária ou mesmo corretor.
+
+**COM-06 · Sinal contrário ao mercado · Conferir.** Diga a variável, o sinal na equação e a hipótese do laudo. Cuidado com variável transformada (1/x inverte o sinal) e com valor transformado.
+
+**Ressalvas:** COM-07 pressupostos não analisados (A.2). COM-10 dados sem endereço, fonte ou data (9.2.1). COM-17 equação fora da forma direta (A.9). COM-18 amostra heterogênea ou só de ofertas sem tratamento (8.2.1.3). COM-23 dados antigos sem justificativa (8.2.1.3.2).
+
+## 7. Evolutivo
+
+Tabela 10 (grau II: 5 pontos, itens 1 e 2 ao menos no II): 1 terreno, no grau do modelo do terreno; 2 custo de reedição, no grau da quantificação do custo; 3 fator de comercialização: III inferido no mercado, II justificado, I arbitrado.
+Quantificação do custo (grau II: 5 pontos, itens 1 e 2 ao menos no II): 1 custo direto: III orçamento, II CUB de projeto semelhante, I CUB de projeto diferente com ajustes; 2 BDI: III calculado, II justificado, I arbitrado; 3 depreciação: III custo de recuperação ou bem novo, II método consagrado com idade, vida útil e conservação, I arbitrada.
+
+**EVO-03 · Evolutivo abaixo do grau II · Impede**
+Problema: grau I declarado, ou itens e pontos que não chegam ao II. Se depender de interpretação: Conferir.
+Também impede: CUB multiplicado por fator de ajuste sem explicação, com o custo direto pontuado no grau II. CUB com ajuste é grau I nesse item e leva a quantificação do custo e o evolutivo ao grau I. Com o fator explicado: Conferir. BDI, custos fora do CUB e depreciação não são fator de ajuste.
+Parecer: Método evolutivo abaixo do grau II de fundamentação: [item e motivo] (NBR 14653-2, item 9.5, Tabela 10).
+
+**EVO-06 · Fator de comercialização sem base · Impede**
+Problema: fator adotado sem cálculo, pesquisa, estudo ou doutrina; fator 1,00 sem justificativa.
+NÃO é problema: fator adotado com citação de bibliografia ou doutrina.
+Parecer: Fator de comercialização de [x] adotado sem cálculo, pesquisa ou doutrina que o demonstre (NBR 14653-2, item 8.2.4).
+
+**EVO-04 · CUB inadequado · Impede**
+Primeiro veja se o custo veio do CUB ou de orçamento. Custo por orçamento, mesmo com preços do CUB, dispensa o padrão.
+Problema: CUB a mais de 3 meses da data-base, de outro estado, de padrão incompatível ou sem identificação.
+Padrões: casa = R1, térrea ou sobrado; multifamiliar = PP, R8, R16, PIS; comercial = CAL, CSL; galpão = GI.
+Parecer: CUB de [mês/estado/padrão], inadequado ao imóvel ou à data-base de [mês] (NBR 14653-2, item 8.3.1.1).
+
+**EVO-05 · Depreciação sem critério · Ressalva.** Falta critério, idade, vida útil ou conservação, ou coeficiente sem cálculo (8.3.1.3). No comparativo, vale se a depreciação for variável do modelo.
+
+**EVO-08 · BDI e custos fora do CUB sem detalhe · Ressalva.** BDI só como número, ou custo além do CUB sem valor e origem (8.3.1.1.3). NÃO é problema: BDI pela referência a acórdão do TCU; custos indiretos à parte do BDI.
+
+**EVO-09 · Composição do valor não demonstrada · Ressalva.** (Terreno + benfeitorias) x fator de comercialização. Refaça a conta (8.2.4).
+
+## 8. Involutivo
+
+Tabela 8 (grau I: 9 pontos, nenhum item ausente ou abaixo do I. Grau II: 13 pontos, itens 2, 6, 7 e 8 ao menos no II. Grau III: 22 pontos, esses itens no III e os demais ao menos no II):
+
+| Item | III | II | I |
+|---|---|---|---|
+| 1 Projeto hipotético | anteprojeto ou básico | estudo preliminar | aproveitamento presumido |
+| 2 Preço de venda | comparativo grau II ou mais | comparativo grau I | estimativa |
+| 3 Custos de produção | quantificação grau III | grau II | grau I |
+| 4 Prazos, 5 Taxas | dados do mercado | justificados | arbitrados |
+| 6 Modelo | fluxo de caixa dinâmico | equações predefinidas | estático |
+| 7 Análise setorial | estrutura, conjuntura, tendências e conduta | conjuntura | sintética |
+| 8 Cenários | 3 ou mais | 2 | 1 |
+| 9 Sensibilidade | com discussão do modelo | variáveis mais significativas | sem simulação |
+
+**INV-02 · Item ausente, abaixo do grau I ou pontuado acima · Impede**
+Entendimento da equipe: custo só pelo CUB vale no máximo grau I no item 3; prazo ou taxa só "adotado", sem fonte, é arbitrado (grau I). Itens no grau I não impedem o laudo, porque o exigido é o grau I.
+Parecer: Item [n] da tabela do involutivo [ausente / pontuado no grau X, quando o laudo comprova o grau Y] (NBR 14653-2, item 9.4, Tabela 8).
+
+**INV-03 · Projeto hipotético não demonstrado · Impede**
+Problema: em loteamento, falta o quadro de áreas, as áreas públicas ou o lote mínimo do município; em incorporação, faltam as áreas e os parâmetros construtivos. Se houver e parecer inviável: Conferir.
+Parecer: Projeto hipotético não demonstrado: falta [o quê] (NBR 14653-2, item 8.2.2; Lei 6.766/79, no loteamento).
+
+## 9. Máquinas e orçamento
+
+**MAQ-01 · Impede:** laudo não segue a NBR 14653-5. **MAQ-02 · Impede:** pedido de complexo industrial e o laudo trata de máquinas isoladas. Grau abaixo do exigido na seção 1: Impede.
+Parecer: Laudo não elaborado segundo a NBR 14653-5 / Laudo que não trata de complexo industrial (Anexo XI do Edital).
+**Motivo VOR-01 · Impede:** valor que não passa de R$ 4 milhões (atividades VOR/VST-01, 02, 06, 07, 11 e 12) ou de R$ 50 milhões (atividades 03 a 05, 08 a 10 e 13 a 15). **Motivo VOR-02 · Impede:** atividades 06 a 10 pedem orçamento de energia; 11 a 15, de indústria; 01 a 05 aceitam qualquer uma. Sem a atividade informada: Conferir.
+Parecer: Orçamento com valor abaixo do mínimo / de especialidade diferente da atividade (Anexo XI do Edital).
+
+## 10. ART, datas e coerência
+
+**ART:** ART-01 não achada. ART-02 de outro profissional. ART-03 endereço, objeto ou contratante diferentes; se só a atividade marcada for outra, mas as observações descreverem o laudo de avaliação, é Ressalva. ART-06 sem assinatura do contratante ou do RT. ART-07 datas incompatíveis: ART posterior à data do laudo, Conferir; vistoria poucos dias antes do registro da ART, Ressalva. ART-08 só a retificadora. Nível Conferir, porque a ART pode estar em arquivo à parte. **Impede** só quando a ART está no PDF e o defeito se lê nela (ART-02; ART-03 de endereço, objeto ou contratante).
+Parecer: ART/RRT [defeito] (Res. Confea 1.137/2023; na ART-01 e na ART-02, Anexo XI do Edital).
+
+**ERR-01 · Contas que não fecham · Ressalva.** Refaça: unitário x área; soma das partes; conclusão x cálculo (10.1 k). Se o erro muda o valor final além do arredondamento, escreva em Conferir.
+**ERR-02 · Informações divergentes · Ressalva.** Área, valor, nº de dados ou variáveis diferentes entre as partes do laudo, com as duas páginas (10.1).
+**ERR-03 · Datas incoerentes · Ressalva.** Laudo antes da vistoria, mais de 90 dias da vistoria ao laudo ou mais de 30 do laudo à assinatura (10.1 l). NÃO é problema: certidão ou anexo emitido poucos dias depois do laudo.
+
+## 11. Conferência final
+
+1. Todo motivo tem página, prova e passou pelo "NÃO é problema".
+2. O trecho copiado existe na página citada: volte à página e confira.
+3. Motivo principal, nesta ordem de preferência: grau, método ou conta que se prova com os números impressos no laudo; depois o que o laudo declara; por último, o que falta.
+4. Nenhum motivo é Ressalva ou Conferir.
+5. Em cada pergunta de Conferir, "Sim" quer dizer que o laudo está certo. Ex.: "Os dados com o mesmo telefone são da mesma imobiliária?". Se "Sim" confirmar o problema, inverta a pergunta.
+6. Cada linha de Conferir tem um código e uma pergunta. ART, assinatura e matrícula são três linhas, não uma.
+
+Código de conferência do roteiro: IPE-47
