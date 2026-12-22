@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Texto</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:20px;color:#222;background:#fff}
+header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background:#fff;padding:10px 0}
+h2{font-size:17px;margin:0}section{margin:20px 0 32px}
+button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
+small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
+<body><small>Atualizado em 22/12/2026 12:02 · versão 2.7</small>
+<p><b>Textos da issue</b></p>
+<section><header><button>Copiar</button><div><h2>1. Título</h2><small> 99 caracteres</small></div></header>
+<pre>Copilot Studio - Uso do novo harness em agente que lê laudos em PDF: permissão, créditos e Produção</pre></section>
+<section><header><button>Copiar</button><div><h2>2. Situação de erro</h2><small> 443 caracteres</small></div></header>
+<pre>O agente, criado no novo harness e ainda em testes, parou de responder em 22/12 com a mensagem de que o ambiente estava sem Copilot Credits. No mesmo dia voltou a funcionar. Recriei o agente no modelo padrão (Standard), mas ele não atendeu: o interpretador de código não abriu o PDF, e a revisão passou de 15 minutos sem resposta. Preciso de orientação sobre a permissão de uso do novo harness, o consumo de créditos e o caminho para Produção.</pre></section>
+<section><header><button>Copiar</button><div><h2>3. Detalhe do erro</h2><small> 1479 caracteres</small></div></header>
+<pre>MENSAGEM DE ERRO
+&quot;This agent can&#x27;t respond because its environment is out of Copilot Credits. Contact your admin to add more credits.&quot;
+
+O QUE O AGENTE FAZ
+Faz a primeira leitura de laudos de avaliação em PDF e aponta itens para conferência. A decisão é sempre do assessor. Não foi publicado.
+
+COMO ACONTECEU
+- Em 22/12, ao iniciar a revisão de um laudo, apareceu a mensagem acima. Horas depois, sem nenhuma alteração minha, o agente voltou a responder.
+- No novo harness, cada laudo leva cerca de 2 minutos.
+- No modelo padrão, com as mesmas regras de revisão, a execução passou de 15 minutos sem resposta.
+
+CONSUMO NO NOVO HARNESS
+- Claude Opus: média de 168 créditos por execução (11 execuções, de 107 a 218).
+- Claude Sonnet 5.5: 139,62 créditos em uma execução.
+- Usei o Claude Opus nos testes sem ter pedido a autorização de raciocínio profundo. Estou avaliando trocar pelo Sonnet.
+
+DÚVIDAS
+1. Em resposta a outra issue, de cerca de 2 meses atrás, foi informado que o novo harness ainda não estava liberado. Isso continua valendo para Produção? Há previsão de liberação?
+2. O uso do novo harness em Desenvolvimento, para testes, é permitido?
+3. É possível autorizar este caso como exceção ou piloto, já que o modelo padrão não atendeu?
+4. O consumo acima é aceitável? Há limite de créditos por agente ou por dia?
+5. O Claude Sonnet 5.5 exige autorização de raciocínio profundo?
+6. No modelo padrão, há forma recomendada de ler PDF com páginas em imagem e mais de 40 páginas?</pre></section>
+<script>
+document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('pre');
+b.onclick=async()=>{let ok=false;
+try{await navigator.clipboard.writeText(t.textContent);ok=true}catch(e){
+const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();
+try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+b.textContent=ok?'Copiado ✓':'Selecione e use Ctrl+C';setTimeout(()=>b.textContent='Copiar',2500)}});
+</script></body></html>

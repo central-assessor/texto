@@ -1,0 +1,23 @@
+MENSAGEM DE ERRO
+"This agent can't respond because its environment is out of Copilot Credits. Contact your admin to add more credits."
+
+O QUE O AGENTE FAZ
+Faz a primeira leitura de laudos de avaliação em PDF e aponta itens para conferência. A decisão é sempre do assessor. Não foi publicado.
+
+COMO ACONTECEU
+- Em 22/12, ao iniciar a revisão de um laudo, apareceu a mensagem acima. Horas depois, sem nenhuma alteração minha, o agente voltou a responder.
+- No novo harness, cada laudo leva cerca de 2 minutos.
+- No modelo padrão, com as mesmas regras de revisão, a execução passou de 15 minutos sem resposta.
+
+CONSUMO NO NOVO HARNESS
+- Claude Opus: média de 168 créditos por execução (11 execuções, de 107 a 218).
+- Claude Sonnet 5.5: 139,62 créditos em uma execução.
+- Usei o Claude Opus nos testes sem ter pedido a autorização de raciocínio profundo. Estou avaliando trocar pelo Sonnet.
+
+DÚVIDAS
+1. Em resposta a outra issue, de cerca de 2 meses atrás, foi informado que o novo harness ainda não estava liberado. Isso continua valendo para Produção? Há previsão de liberação?
+2. O uso do novo harness em Desenvolvimento, para testes, é permitido?
+3. É possível autorizar este caso como exceção ou piloto, já que o modelo padrão não atendeu?
+4. O consumo acima é aceitável? Há limite de créditos por agente ou por dia?
+5. O Claude Sonnet 5.5 exige autorização de raciocínio profundo?
+6. No modelo padrão, há forma recomendada de ler PDF com páginas em imagem e mais de 40 páginas?

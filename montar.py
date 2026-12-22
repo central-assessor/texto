@@ -41,3 +41,8 @@ gerar('index.html', PARTES, '''<p><b><a href="padrao.html">Textos para o modelo 
 gerar('padrao.html', PADRAO, '''<p><b>Textos para o modelo padrão (Agente Standard)</b> · <a href="index.html">voltar aos textos do agente original</a></p>
 <p><a href="roteiro_revisao.txt" download>Baixar o roteiro_revisao.txt</a></p>
 ''')
+gerar('issue.html', [
+  ('1. Título', '', 'issue_titulo.txt'),
+  ('2. Situação de erro', '', 'issue_situacao.txt'),
+  ('3. Detalhe do erro', '', 'issue_detalhe.txt'),
+], '<p><b>Textos da issue</b></p>\n')
