@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Texto</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:20px;color:#222;background:#fff}
+header{display:flex;gap:16px;align-items:center;position:sticky;top:0;background:#fff;padding:10px 0}
+h2{font-size:17px;margin:0}section{margin:20px 0 32px}
+button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:#1f5f8b;color:#fff;cursor:pointer;flex:none}
+small{color:#666}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;border:1px solid #ddd;border-radius:8px;padding:16px;margin:4px 0;max-height:420px;overflow:auto}</style></head>
+<body><small>Atualizado em 24/12/2026 09:45 · versão 2.7</small>
+<p><a href="respostas.txt" download>Baixar o arquivo</a></p>
+<section><header><button>Copiar</button><div><h2>Linhas para colar</h2><small> 402 caracteres</small></div></header>
+<pre>2026/74254: CREA PJ
+2026/86695: CREA RT
+2026/71682: RG
+2026/62754: CREA PJ, RG
+2026/49404: RG, razão social
+2026/88881: razão social
+2026/70373: falta XVI VOR, RG
+2026/69138: falta XVI AVA, razão social, vínculo
+2026/66033: VOR sem Anexo V
+2026/5505: AVA diferente, curso
+2026/20553: AVA diferente, nome do RT
+2026/21855: falta certidão RT
+2026/82070: aprovado
+2026/77802: aprovado
+2026/70016: aprovado</pre></section>
+<script>
+document.querySelectorAll('section').forEach(s=>{const b=s.querySelector('button'),t=s.querySelector('pre');
+b.onclick=async()=>{let ok=false;
+try{await navigator.clipboard.writeText(t.textContent);ok=true}catch(e){
+const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();
+try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+b.textContent=ok?'Copiado ✓':'Selecione e use Ctrl+C';setTimeout(()=>b.textContent='Copiar',2500)}});
+</script></body></html>

@@ -46,3 +46,4 @@ gerar('issue.html', [
   ('2. Situação de erro', '', 'issue_situacao.txt'),
   ('3. Detalhe do erro', '', 'issue_detalhe.txt'),
 ], '<p><b>Textos da issue</b></p>\n')
+gerar('respostas.html', [('Linhas para colar', '', 'respostas.txt')], '<p><a href="respostas.txt" download>Baixar o arquivo</a></p>\n')

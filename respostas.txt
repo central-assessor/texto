@@ -1,0 +1,15 @@
+2026/74254: CREA PJ
+2026/86695: CREA RT
+2026/71682: RG
+2026/62754: CREA PJ, RG
+2026/49404: RG, razão social
+2026/88881: razão social
+2026/70373: falta XVI VOR, RG
+2026/69138: falta XVI AVA, razão social, vínculo
+2026/66033: VOR sem Anexo V
+2026/5505: AVA diferente, curso
+2026/20553: AVA diferente, nome do RT
+2026/21855: falta certidão RT
+2026/82070: aprovado
+2026/77802: aprovado
+2026/70016: aprovado
