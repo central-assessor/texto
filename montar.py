@@ -42,6 +42,7 @@ gerar('padrao.html', PADRAO, '''<p><b>Textos para o modelo padrão (Agente Stand
 <p><a href="roteiro_revisao.txt" download>Baixar o roteiro_revisao.txt</a></p>
 ''')
 gerar('issue.html', [
+  ('Resposta de 29/12/2026', '', 'issue_resposta.txt'),
   ('1. Título', '', 'issue_titulo.txt'),
   ('2. Situação de erro', '', 'issue_situacao.txt'),
   ('3. Detalhe do erro', '', 'issue_detalhe.txt'),
