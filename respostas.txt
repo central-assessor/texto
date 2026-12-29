@@ -1,3 +1,13 @@
+2026/29213: início 21/05/2026, falta XVI VOR, CREA PJ, RG
+2026/64093: início 14/07/2026, UF do CAU, razão social
+2026/35275: início 08/07/2026, razão social, CREA PJ
+2026/40931: início 11/06/2026, CREA PJ, RT vencida
+2026/24125: início 18/05/2026, PJ vencida, RT vencida
+2026/84573: início 21/09/2026, CREA PJ
+2026/22552: início 07/05/2026, curso
+2026/91092: início 01/10/2026, aprovado
+2026/84921: início 24/09/2026, aprovado
+2026/75444: início 21/08/2026, aprovado
 2026/74254: início 25/08/2026, CREA PJ
 2026/86695: início 17/09/2026, CREA RT
 2026/71682: início 07/08/2026, RG
